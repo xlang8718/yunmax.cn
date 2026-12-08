@@ -33,6 +33,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
           publish_branch: gh-pages
+          cname: www.yunmax.cn
 
       - name: 部署完成
         run: echo "站点已发布到 GitHub Pages"
