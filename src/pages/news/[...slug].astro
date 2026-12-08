@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('news');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = post.data.pubDate.toLocaleDateString('zh-CN', {
+  year: 'numeric', month: '2-digit', day: '2-digit',
+});
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <a href="/news/" class="text-brand-600 text-sm">← 返回新闻列表</a>
+    <div class="flex items-center gap-3 text-sm text-ink-500 mt-6 mb-4">
+      <span class="px-2 py-1 rounded bg-brand-50 text-brand-600">{post.data.category}</span>
+      <time datetime={post.data.pubDate.toISOString()}>{date}</time>
+    </div>
+    <h1 class="text-3xl md:text-4xl font-bold text-ink-900">{post.data.title}</h1>
+    <p class="mt-4 text-ink-500">{post.data.description}</p>
+    <div class="prose prose-slate mt-10 max-w-none border-t border-slate-100 pt-8">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

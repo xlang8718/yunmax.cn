@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import { site } from '../config';
+---
+
+<BaseLayout title="关于我们" description={`了解${site.name}的团队与理念。`}>
+  <section class="bg-brand-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
+      <p class="text-brand-600 font-medium mb-2">关于我们</p>
+      <h1 class="text-4xl font-bold text-ink-900">值得信赖的技术伙伴</h1>
+      <p class="mt-4 text-ink-500 max-w-2xl mx-auto">{site.tagline}，用务实的技术助力企业成长。</p>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid md:grid-cols-2 gap-12 items-center">
+    <div class="rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 aspect-[4/3] grid place-items-center text-white/90 text-sm">团队图片位 · 后期替换</div>
+    <div>
+      <h2 class="text-3xl font-semibold text-ink-900 mb-4">我们是谁</h2>
+      <p class="text-ink-500 leading-relaxed mb-4">{site.name}专注为企业提供软件与技术解决方案。多年行业深耕，我们服务过众多客户，积累了从需求到落地的完整经验。</p>
+      <p class="text-ink-500 leading-relaxed">我们倡导简单、可靠、可持续的技术，拒绝过度设计，让每一份投入都产生真实价值。</p>
+    </div>
+  </section>
+
+  <section class="bg-slate-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <SectionTitle eyebrow="我们的理念" title="核心价值观" />
+      <div class="grid md:grid-cols-3 gap-6">
+        {[
+          { t: '务实', d: '以解决问题为出发点，不做华而不实的技术堆砌。' },
+          { t: '诚信', d: '透明沟通，如实交付，与客户建立长期信任。' },
+          { t: '进取', d: '持续学习与实践，用更优的方案应对变化。' },
+        ].map((v) => (
+          <div class="bg-white rounded-2xl p-7 border border-slate-100">
+            <h3 class="text-lg font-semibold text-ink-900 mb-2">{v.t}</h3>
+            <p class="text-sm text-ink-500 leading-relaxed">{v.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

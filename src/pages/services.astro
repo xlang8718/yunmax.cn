@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import { services, site } from '../config';
+---
+
+<BaseLayout title="产品服务" description={`${site.name}提供的产品与服务。`}>
+  <section class="bg-brand-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
+      <p class="text-brand-600 font-medium mb-2">产品服务</p>
+      <h1 class="text-4xl font-bold text-ink-900">我们能为您做什么</h1>
+      <p class="mt-4 text-ink-500 max-w-2xl mx-auto">覆盖数字化建设的关键环节，按需组合，灵活交付。</p>
+    </div>
+  </section>
+
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="grid sm:grid-cols-2 gap-6">
+      {services.map((s) => <ServiceCard {...s} />)}
+    </div>
+  </section>
+
+  <section class="bg-slate-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <SectionTitle eyebrow="服务流程" title="清晰的协作方式" />
+      <div class="grid md:grid-cols-4 gap-6 text-center">
+        {[
+          { n: '01', t: '需求沟通', d: '深入业务场景，明确目标与范围。' },
+          { n: '02', t: '方案设计', d: '制定可落地的技术方案与计划。' },
+          { n: '03', t: '开发交付', d: '敏捷迭代，阶段演示，及时反馈。' },
+          { n: '04', t: '上线运维', d: '稳定部署，持续监控与优化。' },
+        ].map((s) => (
+          <div>
+            <p class="text-brand-600 text-3xl font-bold mb-2">{s.n}</p>
+            <h3 class="text-lg font-semibold text-ink-900 mb-1">{s.t}</h3>
+            <p class="text-sm text-ink-500">{s.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

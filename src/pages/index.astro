@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import NewsCard from '../components/NewsCard.astro';
+import { site, services } from '../config';
+import { getCollection } from 'astro:content';
+
+const latestNews = (await getCollection('news'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="bg-gradient-to-b from-brand-50 to-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 text-center">
+      <p class="text-brand-600 font-medium mb-4">{site.tagline}</p>
+      <h1 class="text-4xl md:text-5xl font-bold text-ink-900 leading-tight">用技术驱动<span class="text-brand-600">业务增长</span></h1>
+      <p class="mt-6 text-lg text-ink-500 max-w-2xl mx-auto">{site.description}</p>
+      <div class="mt-9 flex flex-wrap justify-center gap-4">
+        <a href="/services/" class="px-6 py-3 rounded-xl bg-brand-600 text-white font-medium hover:bg-brand-700 transition-colors">了解我们的服务</a>
+        <a href="/contact/" class="px-6 py-3 rounded-xl border border-slate-200 text-ink-700 font-medium hover:border-brand-600 hover:text-brand-600 transition-colors">联系我们</a>
+      </div>
+      <div class="mt-16 grid grid-cols-3 gap-4 max-w-xl mx-auto">
+        <div><p class="text-3xl font-bold text-ink-900">10+</p><p class="text-sm text-ink-500 mt-1">年行业经验</p></div>
+        <div><p class="text-3xl font-bold text-ink-900">200+</p><p class="text-sm text-ink-500 mt-1">服务客户</p></div>
+        <div><p class="text-3xl font-bold text-ink-900">50+</p><p class="text-sm text-ink-500 mt-1">专业工程师</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 服务 -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <SectionTitle eyebrow="我们的服务" title="一站式数字化解决方案" subtitle="从咨询、开发到运维，为企业的每个数字化阶段提供支撑。" />
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {services.map((s) => <ServiceCard {...s} />)}
+    </div>
+  </section>
+
+  <!-- 关于简介 -->
+  <section class="bg-slate-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="text-brand-600 font-medium mb-2">关于我们</p>
+        <h2 class="text-3xl font-semibold text-ink-900 mb-4">值得信赖的技术伙伴</h2>
+        <p class="text-ink-500 leading-relaxed mb-4">我们是一支专注企业数字化的技术团队，长期服务于各行各业，积累了丰富的项目经验。我们相信技术应当务实，真正解决业务问题。</p>
+        <p class="text-ink-500 leading-relaxed mb-6">从需求梳理到方案落地，我们坚持透明沟通与高质量交付，与客户共同成长。</p>
+        <a href="/about/" class="inline-block px-6 py-3 rounded-xl bg-brand-600 text-white font-medium hover:bg-brand-700 transition-colors">了解更多</a>
+      </div>
+      <div class="rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 aspect-[4/3] grid place-items-center text-white/90 text-sm">
+        公司图片位 · 后期替换
+      </div>
+    </div>
+  </section>
+
+  <!-- 新闻 -->
+  {latestNews.length > 0 && (
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <SectionTitle eyebrow="新闻动态" title="最新资讯" subtitle="了解我们的最新动态与行业观察。" />
+      <div class="grid md:grid-cols-3 gap-6">
+        {latestNews.map((post) => (
+          <NewsCard
+            title={post.data.title}
+            description={post.data.description}
+            pubDate={post.data.pubDate}
+            category={post.data.category}
+            href={`/news/${post.id}/`}
+          />
+        ))}
+      </div>
+      <div class="text-center mt-10">
+        <a href="/news/" class="px-6 py-3 rounded-xl border border-slate-200 text-ink-700 font-medium hover:border-brand-600 hover:text-brand-600 transition-colors">查看全部新闻</a>
+      </div>
+    </section>
+  )}
+
+  <!-- CTA -->
+  <section class="bg-brand-600">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center text-white">
+      <h2 class="text-3xl font-semibold">有项目需求？聊聊吧</h2>
+      <p class="mt-3 text-white/80">告诉我们您的想法，我们会尽快与您联系。</p>
+      <a href="/contact/" class="inline-block mt-8 px-6 py-3 rounded-xl bg-white text-brand-600 font-medium hover:bg-slate-50 transition-colors">立即联系</a>
+    </div>
+  </section>
+</BaseLayout>

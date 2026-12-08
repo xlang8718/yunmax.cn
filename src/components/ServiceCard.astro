@@ -1,0 +1,23 @@
+---
+interface Props {
+  title: string;
+  desc: string;
+  icon: string;
+}
+const { title, desc, icon } = Astro.props;
+
+const paths: Record<string, string> = {
+  code: '<path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',
+  shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>',
+};
+---
+
+<div class="bg-white rounded-2xl p-7 border border-slate-100 hover:shadow-lg hover:-translate-y-1 transition-all">
+  <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 grid place-items-center mb-5">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={paths[icon] ?? paths.code} />
+  </div>
+  <h3 class="text-lg font-semibold text-ink-900 mb-2">{title}</h3>
+  <p class="text-sm leading-relaxed text-ink-500">{desc}</p>
+</div>

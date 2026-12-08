@@ -1,0 +1,43 @@
+---
+import { site, nav } from '../config';
+const path = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-100">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a href="/" class="flex items-center gap-2 shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-brand-600 text-white grid place-items-center font-bold text-sm">云</span>
+        <span class="text-lg font-semibold text-ink-900">{site.name}</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8">
+        {nav.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'text-sm transition-colors hover:text-brand-600',
+              path === item.href ? 'text-brand-600 font-medium' : 'text-ink-700',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <details class="md:hidden relative">
+        <summary class="list-none cursor-pointer w-9 h-9 grid place-items-center rounded-lg border border-slate-200">
+          <span class="sr-only">打开菜单</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </summary>
+        <nav class="absolute right-0 mt-2 w-40 bg-white rounded-xl shadow-lg border border-slate-100 py-2">
+          {nav.map((item) => (
+            <a href={item.href} class="block px-4 py-2 text-sm text-ink-700 hover:bg-brand-50 hover:text-brand-600">
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
