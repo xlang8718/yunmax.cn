@@ -7,3 +7,5 @@ dist/
 .env.*
 !.env.example
 .workbuddy
+# AI 生成的原始图片（带水印/未优化），成品图放 public/images/
+generated-images/
