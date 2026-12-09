@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+import CaseCover from '../../components/CaseCover.astro';
+import { caseStudies, site } from '../../config';
+---
+
+<BaseLayout title="案例中心" description={`${site.name}的典型服务案例，覆盖企业应用、云基础设施、数据运维、网络工程等场景。`}>
+  <!-- Banner -->
+  <section class="f2c-banner-case relative overflow-hidden">
+    <div class="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-brand-300/20 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-20 right-10 w-80 h-80 rounded-full bg-[#333dff]/[0.07] blur-3xl"></div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+      <p class="text-brand-600 font-semibold tracking-wide text-sm mb-4">案例中心</p>
+      <h1 class="text-4xl sm:text-5xl font-bold text-ink-900">把技术能力，落到真实场景里</h1>
+      <p class="mt-6 text-lg text-ink-500 max-w-3xl mx-auto leading-relaxed">
+        从管理系统定制到云环境部署，从数据运维到网络集成——每一个案例都是一次务实解决问题的过程。
+      </p>
+      <p class="mt-3 text-sm text-ink-500/80">以下为典型服务场景展示，具体项目细节欢迎联系我们交流。</p>
+    </div>
+  </section>
+
+  <!-- 典型案例研究 -->
+  <section class="bg-brand-50/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <SectionTitle eyebrow="典型案例研究" title="这些场景，我们都在行" subtitle="按业务场景梳理服务过程与交付成效，了解我们如何把技术落到实处。" />
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+        {caseStudies.map((item) => (
+          <a href={`/cases/${item.slug}/`} class="group f2c-card block overflow-hidden">
+            <!-- 封面 -->
+            <div class="relative h-48 overflow-hidden">
+              <div class="absolute inset-0 transition-transform duration-500 group-hover:scale-105">
+                <CaseCover icon={item.icon} accent={item.accent} title={item.title} />
+              </div>
+              <!-- 行业标签 -->
+              <span class="absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ink-900/55 text-white text-xs font-medium backdrop-blur-sm">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 12 22l-8.6-8.6a2 2 0 0 1-.4-2.2L6 4h12l3 7.2a2 2 0 0 1-.4 2.2Z"/><circle cx="12" cy="9" r="1.5"/></svg>
+                {item.industry}
+              </span>
+            </div>
+            <!-- 内容 -->
+            <div class="p-6">
+              <h3 class="text-lg font-semibold text-ink-900 leading-snug group-hover:text-brand-600 transition-colors">
+                {item.title}
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-ink-500 line-clamp-2">{item.summary}</p>
+              <span class="mt-5 inline-flex items-center gap-1 text-brand-600 text-sm font-medium">
+                查看案例 <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 服务支撑 -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <SectionTitle eyebrow="服务能力" title="每个案例背后，都有扎实的技术支撑" center={false} />
+        <p class="text-ink-500 leading-relaxed">
+          软件开发、技术咨询、系统集成与运维服务——四大核心能力相互协同，支撑从需求到上线、从交付到维护的完整链路。
+        </p>
+        <a href="/services/" class="f2c-btn mt-8">了解我们的服务 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        {[
+          { v: '4', l: '核心服务' },
+          { v: '6', l: '典型场景' },
+          { v: '端到端', l: '交付流程' },
+          { v: '7×24', l: '响应支持' },
+        ].map((s) => (
+          <div class="f2c-card p-6 text-center">
+            <p class="text-3xl font-bold text-brand-600">{s.v}</p>
+            <p class="mt-2 text-sm text-ink-500">{s.l}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-gradient-to-r from-brand-600 to-brand-500">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center text-white">
+      <h2 class="text-3xl font-semibold">有类似场景需求？聊聊吧</h2>
+      <p class="mt-3 text-white/80">描述你的项目背景和目标，我们帮你评估可行的方案。</p>
+      <a href="/contact/" class="f2c-btn-light f2c-btn-lg mt-8">立即联系</a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseCover from '../../components/CaseCover.astro';
+import { caseStudies, services } from '../../config';
+
+export function getStaticPaths() {
+  return caseStudies.map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+const relatedService = services.find((s) => s.slug === item.serviceSlug);
+const otherCases = caseStudies.filter((c) => c.slug !== item.slug).slice(0, 3);
+const fullTitle = `案例研究｜${item.title}`;
+---
+
+<BaseLayout title={item.title} description={item.summary}>
+  <!-- 面包屑 -->
+  <div class="bg-brand-50/60 border-b border-brand-100/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <nav class="flex items-center gap-2 text-sm text-ink-500" aria-label="面包屑">
+        <a href="/" class="hover:text-brand-600 transition-colors">首页</a>
+        <span class="text-ink-500/50">/</span>
+        <a href="/cases/" class="hover:text-brand-600 transition-colors">案例中心</a>
+        <span class="text-ink-500/50">/</span>
+        <span class="text-ink-900 font-medium">{item.title}</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Banner：案例研究 · 典型场景实践 -->
+  <section class="relative overflow-hidden bg-gradient-to-r from-brand-700 to-brand-500">
+    <div class="pointer-events-none absolute -top-20 left-10 w-80 h-80 rounded-full bg-white/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 right-10 w-96 h-96 rounded-full bg-[#333dff]/20 blur-3xl"></div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center text-white">
+      <h1 class="text-3xl sm:text-4xl font-bold">案例中心</h1>
+      <p class="mt-4 text-white/80">典型场景 · 服务实践</p>
+    </div>
+  </section>
+
+  <!-- 文章卡片：长文式案例研究 -->
+  <section class="bg-brand-50/60">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <article class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 sm:p-12">
+        <!-- 标题 + meta -->
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink-900 leading-snug">{fullTitle}</h2>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 mt-4 text-sm text-ink-500">
+          <span>整理时间：{item.date}</span>
+          <span>所属栏目：{item.column}</span>
+        </div>
+        <!-- 核心摘要 -->
+        <p class="mt-6 pl-4 border-l-4 border-brand-500 text-lg font-semibold text-ink-900 leading-relaxed">
+          {item.summary}
+        </p>
+
+        <!-- 封面示意 -->
+        <div class="mt-8 rounded-xl overflow-hidden aspect-[5/2]">
+          <CaseCover icon={item.icon} accent={item.accent} title={item.title} />
+        </div>
+
+        <!-- 正文 -->
+        <div class="mt-10 space-y-10 text-ink-500 leading-loose">
+          <!-- 开篇导语 -->
+          <p>{item.intro}</p>
+
+          <!-- 章节 -->
+          {item.chapters.map((chapter) => (
+            <section>
+              <h3 class="text-xl font-semibold text-ink-900 border-b border-slate-100 pb-3 mb-5">{chapter.title}</h3>
+              <p>{chapter.intro}</p>
+              <div class="mt-5 space-y-5">
+                {chapter.points.map((point) => (
+                  <div>
+                    <p class="font-semibold text-ink-900">■ {point.t}</p>
+                    <p class="mt-2">{point.d}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ))}
+
+          <!-- 总结 -->
+          <section class="pt-6 border-t border-slate-100">
+            <h3 class="text-xl font-semibold text-ink-900 mb-4">总结</h3>
+            <p>{item.conclusion}</p>
+          </section>
+        </div>
+
+        <!-- 关联服务 -->
+        {relatedService && (
+          <div class="mt-10 pt-6 border-t border-slate-100">
+            <p class="text-sm text-ink-500 mb-3">相关服务</p>
+            <a href={`/services/${relatedService.slug}/`} class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-50 text-brand-600 text-sm font-medium hover:bg-brand-100 transition-colors">
+              {relatedService.title} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        )}
+
+        <!-- 返回 -->
+        <div class="mt-8">
+          <a href="/cases/" class="text-sm text-brand-600 hover:underline">← 返回案例中心</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 服务支撑 + CTA -->
+  <section class="bg-gradient-to-r from-brand-600 to-brand-500">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center text-white">
+      <h2 class="text-3xl font-semibold">有类似场景需求？聊聊吧</h2>
+      <p class="mt-3 text-white/80">描述你的项目背景和目标，我们帮你评估可行的方案。</p>
+      <a href="/contact/" class="f2c-btn-light f2c-btn-lg mt-8">立即联系 <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- 更多案例 -->
+  {otherCases.length > 0 && (
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <h2 class="text-2xl font-semibold text-ink-900 mb-8">更多案例</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {otherCases.map((c) => (
+          <a href={`/cases/${c.slug}/`} class="group f2c-card block overflow-hidden">
+            <div class="h-36 overflow-hidden">
+              <div class="h-full transition-transform duration-500 group-hover:scale-105">
+                <CaseCover icon={c.icon} accent={c.accent} title={c.title} />
+              </div>
+            </div>
+            <div class="p-5">
+              <span class="text-xs text-brand-600 font-medium">{c.industry}</span>
+              <h3 class="mt-2 font-semibold text-ink-900 group-hover:text-brand-600 transition-colors">{c.title}</h3>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="text-center mt-10">
+        <a href="/cases/" class="f2c-btn-outline">查看全部案例</a>
+      </div>
+    </section>
+  )}
+</BaseLayout>
