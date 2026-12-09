@@ -5,7 +5,7 @@
 export const site = {
   name: '云极致（杭州）科技有限公司',
   shortName: '云极致',
-  nameEn: 'YUNJIZHI TECH',
+  nameEn: 'YUNMAX TECH',
   tagline: '专注企业数字化技术服务',
   description: '云极致（杭州）科技有限公司专注软件定制开发、技术服务与咨询、计算机网络工程与集成，以及云环境部署、Linux 运维、数据库管理等运维技术服务，为企业提供稳定可靠的技术支撑。',
   contactName: '林先生',
