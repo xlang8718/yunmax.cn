@@ -82,7 +82,7 @@ const scenarioIcons: Record<string, string> = {
 
   <!-- 服务场景区（对齐 fit2cloud 案例图片墙，用真实服务场景 + 纯图形呈现；导航「案例中心」锚点） -->
   <section id="cases" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-    <SectionTitle eyebrow="服务场景" title="这些场景，我们都在行" subtitle="面向中小企业与个人团队，提供务实、可落地的技术支撑。" />
+    <SectionTitle title="这些场景，我们都在行" subtitle="面向中小企业与个人团队，提供务实、可落地的技术支撑。" />
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
       {scenarios.map((sc) => (
         <div class="group relative overflow-hidden rounded-2xl border border-slate-100 bg-gradient-to-br from-brand-50 to-white p-7 min-h-[190px] flex flex-col justify-end transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-500/10">
@@ -101,8 +101,7 @@ const scenarioIcons: Record<string, string> = {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
       <div class="grid lg:grid-cols-2 gap-12 items-center">
         <div>
-          <p class="text-brand-600 font-medium mb-3">{opsService.title}</p>
-          <h2 class="text-3xl sm:text-4xl font-semibold text-ink-900 leading-tight">{opsService.heroTitle}</h2>
+        <h2 class="text-3xl sm:text-4xl font-semibold text-ink-900 leading-tight">{opsService.heroTitle}</h2>
           <p class="mt-5 text-ink-500 leading-relaxed">{opsService.subtitle}</p>
           <div class="flex flex-wrap gap-2 mt-6">
             {opsService.highlights.map((h) => (
@@ -143,7 +142,6 @@ Filesystem  Size  Used  Avail  Use%  Mounted on
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
     <div class="grid md:grid-cols-2 gap-12 items-center">
       <div>
-        <p class="text-brand-600 font-medium mb-3">关于我们</p>
         <h2 class="text-3xl font-semibold text-ink-900 mb-5">值得信赖的技术伙伴</h2>
         <p class="text-ink-500 leading-relaxed mb-4">我们是一支专注企业数字化的技术团队，长期服务于各行各业，积累了丰富的项目经验。我们相信技术应当务实，真正解决业务问题。</p>
         <p class="text-ink-500 leading-relaxed mb-7">从需求梳理到方案落地，我们坚持透明沟通与高质量交付，与客户共同成长。</p>

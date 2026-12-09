@@ -10,7 +10,6 @@ const devServices = services.filter((s) => s.anchor === 'dev');
 <BaseLayout title="产品服务" description={`${site.name}提供的产品与服务。`}>
   <section class="bg-brand-50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
-      <p class="text-brand-600 font-medium mb-2">产品服务</p>
       <h1 class="text-4xl font-bold text-ink-900">我们能为您做什么</h1>
       <p class="mt-4 text-ink-500 max-w-2xl mx-auto">从软件开发、技术咨询到系统集成与运维支撑，专注企业数字化技术服务。</p>
     </div>
@@ -20,7 +19,6 @@ const devServices = services.filter((s) => s.anchor === 'dev');
   <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16" id="dev">
     <div class="flex items-end justify-between mb-8">
       <div>
-        <p class="text-brand-600 text-sm font-medium mb-2">技术与开发</p>
         <h2 class="text-2xl font-semibold text-ink-900">软件与网络技术服务</h2>
       </div>
       <span class="hidden sm:block text-sm text-ink-500">{devServices.length} 项服务</span>
@@ -35,7 +33,6 @@ const devServices = services.filter((s) => s.anchor === 'dev');
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div class="grid lg:grid-cols-2 gap-12 items-center">
         <div>
-          <p class="text-brand-400 font-medium mb-2">{opsService.title}</p>
           <h2 class="text-4xl sm:text-5xl font-bold text-white leading-tight">{opsService.heroTitle}</h2>
           <p class="mt-5 text-slate-300 leading-relaxed">{opsService.subtitle}</p>
           <div class="flex flex-wrap gap-2 mt-6">
@@ -122,7 +119,7 @@ Filesystem  Size  Used  Avail  Use%  Mounted on
 
   <section class="bg-slate-50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <SectionTitle eyebrow="服务流程" title="清晰的协作方式" />
+      <SectionTitle title="清晰的协作方式" />
       <div class="grid md:grid-cols-4 gap-6 text-center">
         {[
           { n: '01', t: '需求沟通', d: '深入业务场景，明确目标与范围。' },

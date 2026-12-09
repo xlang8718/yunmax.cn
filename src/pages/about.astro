@@ -7,7 +7,6 @@ import { site } from '../config';
 <BaseLayout title="关于我们" description={`了解${site.name}的团队与理念。`}>
   <section class="bg-brand-50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
-      <p class="text-brand-600 font-medium mb-2">关于我们</p>
       <h1 class="text-4xl font-bold text-ink-900">值得信赖的技术伙伴</h1>
       <p class="mt-4 text-ink-500 max-w-2xl mx-auto">{site.tagline}，用务实的技术助力企业成长。</p>
     </div>
@@ -24,7 +23,7 @@ import { site } from '../config';
 
   <section class="bg-slate-50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-      <SectionTitle eyebrow="我们的理念" title="核心价值观" />
+      <SectionTitle title="核心价值观" />
       <div class="grid md:grid-cols-3 gap-6">
         {[
           { t: '务实', d: '以解决问题为出发点，不做华而不实的技术堆砌。' },

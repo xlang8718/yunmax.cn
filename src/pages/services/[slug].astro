@@ -81,7 +81,7 @@ const iconPath: Record<string, string> = {
 
   <!-- 核心能力 -->
   <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-    <SectionTitle eyebrow="核心能力" title="我们提供什么" subtitle="每一项能力都围绕真实业务场景，务实地解决问题。" />
+    <SectionTitle title="我们提供什么" subtitle="每一项能力都围绕真实业务场景，务实地解决问题。" />
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
       {detail.capabilities.map((cap, i) => (
         <div class="f2c-card p-6">
@@ -96,7 +96,7 @@ const iconPath: Record<string, string> = {
   <!-- 合作流程 -->
   <section class="bg-brand-50/60">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-      <SectionTitle eyebrow="合作流程" title="清晰的协作方式" subtitle="步骤透明，过程同步，让每一阶段都可控。" />
+      <SectionTitle title="清晰的协作方式" subtitle="步骤透明，过程同步，让每一阶段都可控。" />
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
         {detail.process.map((step) => (
           <div class="relative">
@@ -141,7 +141,7 @@ const iconPath: Record<string, string> = {
 
   <!-- 其它服务 -->
   <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-    <SectionTitle eyebrow="更多服务" title="其它技术服务" />
+    <SectionTitle title="其它技术服务" />
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
       {otherServices.map((s) => <ServiceCard {...s} />)}
     </div>
