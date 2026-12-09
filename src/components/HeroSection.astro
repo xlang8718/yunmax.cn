@@ -1,0 +1,148 @@
+---
+import { site } from '../config';
+---
+
+<section class="relative">
+  <!-- 背景装饰光晕：不裁切，让浅蓝自然过渡到下方横幅区，避免拼接感 -->
+  <div class="pointer-events-none absolute -top-24 right-10 w-96 h-96 rounded-full bg-brand-300/20 blur-3xl"></div>
+  <div class="pointer-events-none absolute -bottom-6 left-1/4 w-[28rem] h-80 rounded-full bg-[#333dff]/[0.07] blur-3xl"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center py-10 md:py-14 min-h-[340px]">
+      <!-- 左：文案 -->
+      <div class="max-w-xl">
+        <p class="text-brand-600 font-semibold tracking-wide mb-5 text-sm">{site.tagline}</p>
+        <h1 class="text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-ink-900 leading-[1.15] tracking-tight">
+          软件 × 技术<br />打造企业数字化新范式
+        </h1>
+        <p class="mt-6 text-base sm:text-lg text-ink-500 leading-relaxed">
+          云极致科技致力于交付经过实践验证、稳定可靠的技术服务，从软件开发到系统集成与运维，助力企业数字化升级。
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="/services/" class="f2c-btn f2c-btn-lg">了解我们的服务 <span aria-hidden="true">→</span></a>
+          <a href="/contact/" class="f2c-btn-outline">联系我们</a>
+        </div>
+      </div>
+
+      <!-- 右：3D 立方体插画（纯 SVG，等距视角，对齐 fit2cloud 开源×AI 视觉） -->
+      <div class="hidden lg:flex justify-center">
+        <svg viewBox="0 0 520 545" class="w-full max-w-[400px]" role="img" aria-label="运维服务三维方块插画：服务器、监控、云部署、数据库">
+          <defs>
+            <linearGradient id="baseTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3aa0ff"/><stop offset="1" stop-color="#0c7be0"/>
+            </linearGradient>
+            <linearGradient id="baseLeft" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0c7be0"/><stop offset="1" stop-color="#005eeb"/>
+            </linearGradient>
+            <linearGradient id="baseRight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2f8cf0"/><stop offset="1" stop-color="#0a5fd6"/>
+            </linearGradient>
+            <linearGradient id="glassTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f4f9ff"/><stop offset="1" stop-color="#cfe2ff"/>
+            </linearGradient>
+            <linearGradient id="glassLeft" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#9cc4f7"/><stop offset="1" stop-color="#6a9ff0"/>
+            </linearGradient>
+            <linearGradient id="glassRight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#bcd8fb"/><stop offset="1" stop-color="#89b4f2"/>
+            </linearGradient>
+            <linearGradient id="aiTop" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#d3c4ff"/><stop offset="1" stop-color="#a586ff"/>
+            </linearGradient>
+            <linearGradient id="aiLeft" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#8f6cf0"/><stop offset="1" stop-color="#6a45d6"/>
+            </linearGradient>
+            <linearGradient id="aiRight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#a586ff"/><stop offset="1" stop-color="#7a55e8"/>
+            </linearGradient>
+            <linearGradient id="greenTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8f0d6"/><stop offset="1" stop-color="#3fd8a0"/></linearGradient>
+            <linearGradient id="greenLeft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2cc98f"/><stop offset="1" stop-color="#12a877"/></linearGradient>
+            <linearGradient id="greenRight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ce0b0"/><stop offset="1" stop-color="#22bd8a"/></linearGradient>
+            <linearGradient id="orangeTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe0a3"/><stop offset="1" stop-color="#ffb648"/></linearGradient>
+            <linearGradient id="orangeLeft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9f2e"/><stop offset="1" stop-color="#e8800c"/></linearGradient>
+            <linearGradient id="orangeRight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb84d"/><stop offset="1" stop-color="#f0951c"/></linearGradient>
+
+            <!-- 运维主题渐变：服务器深蓝 / 监控青绿 / 数据库蓝紫 -->
+            <linearGradient id="srvTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaf2ff"/><stop offset="1" stop-color="#bcd4f7"/></linearGradient>
+            <linearGradient id="srvLeft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a86e8"/><stop offset="1" stop-color="#2b5fc4"/></linearGradient>
+            <linearGradient id="srvRight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ba3f5"/><stop offset="1" stop-color="#3a72d8"/></linearGradient>
+            <linearGradient id="monTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8fbe8"/><stop offset="1" stop-color="#a6ecc9"/></linearGradient>
+            <linearGradient id="monLeft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fc98f"/><stop offset="1" stop-color="#12a877"/></linearGradient>
+            <linearGradient id="monRight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ce0b0"/><stop offset="1" stop-color="#22bd8a"/></linearGradient>
+
+            <!-- 单位立方体符号（基准：半宽43.3，半高25，体高58） -->
+            <g id="cube-glass">
+              <polygon points="0,-25 43.3,0 0,25 -43.3,0" fill="url(#glassTop)"/>
+              <polygon points="-43.3,0 0,25 0,83 -43.3,58" fill="url(#glassLeft)"/>
+              <polygon points="0,25 43.3,0 43.3,58 0,83" fill="url(#glassRight)"/>
+            </g>
+            <!-- 服务器机柜方块：侧面画横向机架槽 + 状态灯 -->
+            <g id="cube-server">
+              <polygon points="0,-25 43.3,0 0,25 -43.3,0" fill="url(#srvTop)"/>
+              <polygon points="-43.3,0 0,25 0,83 -43.3,58" fill="url(#srvLeft)"/>
+              <polygon points="0,25 43.3,0 43.3,58 0,83" fill="url(#srvRight)"/>
+              <path d="M-30,18 0,34 M-30,34 0,50 M-30,50 0,66" stroke="#fff" stroke-width="1.6" opacity="0.55"/>
+              <path d="M6,31 34,15 M6,47 34,31 M6,63 34,47" stroke="#fff" stroke-width="1.6" opacity="0.55"/>
+              <circle cx="-22" cy="21" r="1.8" fill="#5ce0b0"/><circle cx="-22" cy="37" r="1.8" fill="#5ce0b0"/><circle cx="-22" cy="53" r="1.8" fill="#ffb648"/>
+              <circle cx="26" cy="20" r="1.8" fill="#5ce0b0"/><circle cx="26" cy="36" r="1.8" fill="#5ce0b0"/><circle cx="26" cy="52" r="1.8" fill="#5ce0b0"/>
+            </g>
+            <!-- 监控方块：顶面画折线图 -->
+            <g id="cube-monitor">
+              <polygon points="0,-25 43.3,0 0,25 -43.3,0" fill="url(#monTop)"/>
+              <polygon points="-43.3,0 0,25 0,83 -43.3,58" fill="url(#monLeft)"/>
+              <polygon points="0,25 43.3,0 43.3,58 0,83" fill="url(#monRight)"/>
+              <polyline points="-26,6 -12,-2 0,8 14,-6 28,2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g id="cube-ai">
+              <polygon points="0,-25 43.3,0 0,25 -43.3,0" fill="url(#aiTop)"/>
+              <polygon points="-43.3,0 0,25 0,83 -43.3,58" fill="url(#aiLeft)"/>
+              <polygon points="0,25 43.3,0 43.3,58 0,83" fill="url(#aiRight)"/>
+            </g>
+            <g id="cube-green">
+              <polygon points="0,-25 43.3,0 0,25 -43.3,0" fill="url(#greenTop)"/>
+              <polygon points="-43.3,0 0,25 0,83 -43.3,58" fill="url(#greenLeft)"/>
+              <polygon points="0,25 43.3,0 43.3,58 0,83" fill="url(#greenRight)"/>
+            </g>
+            <g id="cube-orange">
+              <polygon points="0,-25 43.3,0 0,25 -43.3,0" fill="url(#orangeTop)"/>
+              <polygon points="-43.3,0 0,25 0,83 -43.3,58" fill="url(#orangeLeft)"/>
+              <polygon points="0,25 43.3,0 43.3,58 0,83" fill="url(#orangeRight)"/>
+            </g>
+            <filter id="softShadow" x="-40%" y="-40%" width="180%" height="180%">
+              <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#0b1b33" flood-opacity="0.13"/>
+            </filter>
+          </defs>
+
+          <!-- 悬浮光环 -->
+          <ellipse cx="260" cy="385" rx="210" ry="62" fill="#0c7be0" opacity="0.07"/>
+          <ellipse cx="260" cy="385" rx="158" ry="46" fill="none" stroke="#0c7be0" stroke-width="1.5" stroke-dasharray="5 7" opacity="0.3"/>
+
+          <g filter="url(#softShadow)">
+            <!-- 底座平台 -->
+            <polygon points="260,300 440,388 260,476 80,388" fill="url(#baseTop)"/>
+            <polygon points="80,388 260,476 260,500 80,412" fill="url(#baseLeft)"/>
+            <polygon points="260,476 440,388 440,412 260,500" fill="url(#baseRight)"/>
+            <text x="260" y="400" text-anchor="middle" fill="#fff" font-size="18" font-weight="700" letter-spacing="3" font-family="Arial, sans-serif">YUNJIZHI · TECH</text>
+
+            <!-- 底层：服务器机柜（左）+ 监控方块（右）+ 玻璃方块（后） -->
+            <use href="#cube-server" transform="translate(205,290)"/>
+            <use href="#cube-monitor" transform="translate(315,290)"/>
+            <use href="#cube-glass" transform="translate(260,262)"/>
+            <!-- 中层：服务器 + 数据库 -->
+            <use href="#cube-server" transform="translate(232,196)"/>
+            <use href="#cube-glass" transform="translate(300,205)"/>
+
+            <!-- 顶部紫渐变运维核心方块（齿轮/盾牌意象） -->
+            <use href="#cube-ai" transform="translate(262,120)"/>
+            <text x="262" y="151" text-anchor="middle" fill="#fff" font-size="30" font-weight="800" font-family="Arial, sans-serif">⚙</text>
+
+            <!-- 点缀彩色小方块（告警橙 / 正常绿） -->
+            <use href="#cube-orange" transform="translate(388,232) scale(0.62)"/>
+            <use href="#cube-green" transform="translate(150,250) scale(0.66)"/>
+            <use href="#cube-green" transform="translate(360,320) scale(0.5)"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>

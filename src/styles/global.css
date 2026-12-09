@@ -1,25 +1,260 @@
 @import "tailwindcss";
 
+/* FIT2CLOUD 风格配色：明亮蓝主色 + 浅蓝底 + 深蓝文字 */
 @theme {
-  --font-sans: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-  --color-brand-50: #eef2ff;
-  --color-brand-100: #e0e7ff;
-  --color-brand-500: #6366f1;
-  --color-brand-600: #4f46e5;
-  --color-brand-700: #4338ca;
-  --color-ink-900: #0f172a;
-  --color-ink-700: #334155;
-  --color-ink-500: #64748b;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  --color-brand-50: #f7fbff;
+  --color-brand-100: #eaf1ff;
+  --color-brand-400: #3d9bff;
+  --color-brand-500: #0c7be0;
+  --color-brand-600: #005eeb;
+  --color-brand-700: #0049c4;
+  --color-ink-900: #0b1b33;
+  --color-ink-700: #1f2329;
+  --color-ink-500: #6c7280;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+/* 锚点跳转时给漂浮导航栏留出空间（导航含顶部留白约 5.5rem） */
+[id] {
+  scroll-margin-top: 6.5rem;
+}
+
 body {
   color: var(--color-ink-700);
-  background: #fff;
+  /* 首屏一整片连续浅蓝背景：导航/Hero/资讯横幅共用，避免分段脱节 */
+  background-color: #fff;
+  background-image: linear-gradient(180deg, #e9f0ff 0%, #eef4ff 50%, #f7fbff 85%, #ffffff 100%);
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% 1200px;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* fit2cloud 风格卡片：大圆角 + 柔和阴影 + 悬停上浮 */
+.f2c-card {
+  border: 1px solid rgba(0, 94, 235, 0.1);
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px -14px rgba(0, 44, 116, 0.14);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease;
+}
+.f2c-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 94, 235, 0.2);
+  box-shadow: 0 18px 44px -16px rgba(0, 44, 116, 0.22);
+}
+
+/* ===== 导航白卡 hover 上浮：完全复刻 fit2cloud .f2c-header-card:hover ===== */
+.nav-card {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease;
+}
+.nav-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+/* ===== 导航项 hover 高亮：对齐 fit2cloud（变蓝 + 加粗 + 淡蓝胶囊底） ===== */
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--color-ink-700);
+  transition: color 0.22s ease, background-color 0.22s ease;
+}
+.nav-link:hover {
+  color: var(--color-brand-600);
+  background: var(--color-brand-50);
+}
+.nav-link:hover,
+.nav-link.is-active {
+  font-weight: 600;
+}
+.nav-link.is-active {
+  color: var(--color-brand-600);
+}
+
+/* ===== 资讯横幅：完全复刻 fit2cloud 的 f2c-news-bar（含 hover 高亮） ===== */
+.news-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  overflow: hidden;
+  padding: 22px 26px;
+  border: 1px solid rgba(0, 94, 235, 0.12);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ffffff 0%, #f7fbff 55%, #eef5ff 100%);
+  box-shadow: 0 16px 40px -14px rgba(0, 44, 116, 0.2), 0 2px 6px rgba(0, 44, 116, 0.04);
+  text-decoration: none;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
+}
+/* 右上角柔光 */
+.news-bar::after {
+  content: '';
+  position: absolute;
+  top: -80px;
+  right: -50px;
+  width: 240px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(0, 94, 235, 0.12) 0%, rgba(0, 94, 235, 0) 70%);
+  pointer-events: none;
+}
+.news-bar:hover {
+  border-color: rgba(0, 94, 235, 0.26);
+  box-shadow: 0 24px 52px -16px rgba(0, 44, 116, 0.28), 0 2px 6px rgba(0, 44, 116, 0.05);
+  transform: translateY(-3px);
+}
+.news-bar__icon,
+.news-bar__body,
+.news-bar__cta {
+  position: relative;
+  z-index: 1;
+}
+.news-bar__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0a6bff 0%, #0049c4 100%);
+  color: #fff;
+  box-shadow: 0 10px 22px -6px rgba(0, 82, 208, 0.55);
+}
+.news-bar__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background: var(--color-brand-600);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 10px 22px -8px rgba(0, 94, 235, 0.7);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.news-bar__cta-arrow {
+  transition: transform 0.25s ease;
+}
+.news-bar:hover .news-bar__cta {
+  background: #0a52cc;
+  box-shadow: 0 14px 26px -8px rgba(0, 94, 235, 0.8);
+}
+.news-bar:hover .news-bar__cta-arrow {
+  transform: translateX(4px);
+}
+@media (max-width: 640px) {
+  .news-bar {
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 20px;
+  }
+  .news-bar__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+}
+
+/* ===== 按钮：完全复刻 fit2cloud 的点击风格 ===== */
+/* 基础：统一尺寸/圆角/过渡，具体配色由修饰类决定 */
+.f2c-btn,
+.f2c-btn-outline,
+.f2c-btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 10px 22px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease-in-out, background-image 0.15s ease-in-out,
+    border-color 0.15s ease-in-out, color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out, transform 0.15s ease-in-out;
+}
+.f2c-btn-lg {
+  padding: 12px 32px;
+  font-size: 1rem;
+}
+
+/* 主按钮：复刻 fit2cloud .btn-primary.f2c-btn-gradient */
+.f2c-btn {
+  background: linear-gradient(90deg, #0c7be0 0%, #333dff 82.69%);
+  color: #fff;
+}
+.f2c-btn:hover {
+  color: #fff;
+  background: linear-gradient(90deg, #0a6ed0 0%, #2b2fe6 82.69%);
+  box-shadow: 0 6px 18px -6px rgba(12, 123, 224, 0.55);
+}
+.f2c-btn:active {
+  background: linear-gradient(90deg, #0a6ed0 0%, #2b2fe6 82.69%);
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.18);
+  transform: translateY(1px);
+}
+
+/* 描边按钮：复刻 fit2cloud .btn-outline-primary（hover 变渐变实心） */
+.f2c-btn-outline {
+  background: transparent;
+  color: #0c7be0;
+  border-color: #0c7be0;
+}
+.f2c-btn-outline:hover,
+.f2c-btn-outline:active {
+  color: #fff;
+  background: linear-gradient(90deg, #0c7be0 0%, #333dff 82.69%);
+  border-color: transparent;
+}
+.f2c-btn-outline:active {
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.18);
+  transform: translateY(1px);
+}
+
+/* 浅色按钮：用于渐变蓝底区块上的白按钮 */
+.f2c-btn-light {
+  background: #fff;
+  color: #0c7be0;
+  box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.25);
+}
+.f2c-btn-light:hover {
+  color: #005eeb;
+  background: #f7fbff;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.3);
+}
+.f2c-btn-light:active {
+  background: #eaf1ff;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.1);
+  transform: translateY(1px);
+}
+
+/* 键盘焦点：复刻 Bootstrap 的蓝色聚焦环 */
+.f2c-btn:focus-visible,
+.f2c-btn-outline:focus-visible,
+.f2c-btn-light:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 0.25rem rgba(12, 123, 224, 0.35);
 }
 
 /* 移动端菜单 details 隐藏默认三角 */

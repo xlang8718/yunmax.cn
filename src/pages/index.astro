@@ -3,84 +3,223 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import NewsCard from '../components/NewsCard.astro';
-import { site, services } from '../config';
+import HeroSection from '../components/HeroSection.astro';
+import { site, services, opsService, newsBanner, stats, scenarios } from '../config';
 import { getCollection } from 'astro:content';
 
 const latestNews = (await getCollection('news'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
+
+const values = [
+  { icon: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20', title: '务实落地', desc: '技术以解决业务问题为先，不做花架子。' },
+  { icon: 'M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4', title: '透明协作', desc: '过程同步进度，交付后可追溯、可维护。' },
+  { icon: 'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z', title: '稳定可靠', desc: '重视质量与长期运维，让系统持续稳定运行。' },
+];
+
+// 服务场景卡片图标（纯 SVG，无外部图片）
+const scenarioIcons: Record<string, string> = {
+  code: '<path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',
+  shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>',
+  server: '<rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M7 7h.01M7 17h.01"/>',
+};
 ---
 
 <BaseLayout>
-  <!-- Hero -->
-  <section class="bg-gradient-to-b from-brand-50 to-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 text-center">
-      <p class="text-brand-600 font-medium mb-4">{site.tagline}</p>
-      <h1 class="text-4xl md:text-5xl font-bold text-ink-900 leading-tight">用技术驱动<span class="text-brand-600">业务增长</span></h1>
-      <p class="mt-6 text-lg text-ink-500 max-w-2xl mx-auto">{site.description}</p>
-      <div class="mt-9 flex flex-wrap justify-center gap-4">
-        <a href="/services/" class="px-6 py-3 rounded-xl bg-brand-600 text-white font-medium hover:bg-brand-700 transition-colors">了解我们的服务</a>
-        <a href="/contact/" class="px-6 py-3 rounded-xl border border-slate-200 text-ink-700 font-medium hover:border-brand-600 hover:text-brand-600 transition-colors">联系我们</a>
+  <!-- 首屏 Hero（fit2cloud 风格：左大标题+右3D立方体，无轮播） -->
+  <HeroSection />
+
+  <!-- 资讯横幅（对齐 fit2cloud 首屏下方蓝色横幅） -->
+  <!-- 资讯横幅：对齐 fit2cloud 悬浮胶囊（白卡 + 公告图标 + 标签 + 标题 + 高亮副文案 + 按钮） -->
+  <div class="relative z-10 pb-16 px-3 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <a href={newsBanner.link} class="news-bar group">
+        <!-- 左侧公告图标 -->
+        <span class="news-bar__icon">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+        </span>
+        <!-- 文案区 -->
+        <span class="news-bar__body min-w-0 flex-1 flex flex-col gap-2">
+          <span class="flex flex-wrap items-center gap-2.5 min-w-0">
+            <span class="inline-flex items-center h-6 px-2.5 rounded-full bg-gradient-to-r from-[#f5503f] to-[#ff7a45] text-white text-xs font-semibold tracking-wide shrink-0 shadow-[0_3px_10px_-2px_rgba(245,80,63,0.5)]">{newsBanner.label}</span>
+            <span class="text-base sm:text-lg font-semibold text-[#0b1b33] truncate">{newsBanner.title}</span>
+          </span>
+          <span class="text-xs sm:text-sm text-[#5b6b85] leading-relaxed truncate">
+            {newsBanner.descPrefix}<span class="text-brand-600 font-bold">{newsBanner.descHighlight}</span>{newsBanner.descSuffix}
+          </span>
+        </span>
+        <!-- 右侧按钮（hover 变深 + 箭头右移） -->
+        <span class="news-bar__cta ml-auto">
+          {newsBanner.linkText} <span class="news-bar__cta-arrow" aria-hidden="true">→</span>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <!-- 核心优势三栏（浅底） -->
+  <section class="bg-brand-50/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="text-center max-w-3xl mx-auto">
+        <h2 class="text-3xl font-semibold text-ink-900">我们的服务理念</h2>
+        <p class="mt-4 text-ink-500 leading-relaxed">从需求到交付，我们坚持务实、透明、可靠，为企业的每一步数字化进程提供支撑。</p>
       </div>
-      <div class="mt-16 grid grid-cols-3 gap-4 max-w-xl mx-auto">
-        <div><p class="text-3xl font-bold text-ink-900">10+</p><p class="text-sm text-ink-500 mt-1">年行业经验</p></div>
-        <div><p class="text-3xl font-bold text-ink-900">200+</p><p class="text-sm text-ink-500 mt-1">服务客户</p></div>
-        <div><p class="text-3xl font-bold text-ink-900">50+</p><p class="text-sm text-ink-500 mt-1">专业工程师</p></div>
+      <div class="grid md:grid-cols-3 gap-6 mt-12">
+        {values.map((v) => (
+          <div class="f2c-card p-7">
+            <h3 class="flex items-center gap-3 text-lg font-semibold text-ink-900 mb-3">
+              <span class="w-11 h-11 rounded-xl bg-brand-50 text-brand-600 grid place-items-center shrink-0">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={v.icon} /></svg>
+              </span>
+              {v.title}
+            </h3>
+            <p class="text-sm leading-relaxed text-ink-500">{v.desc}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- 服务 -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-    <SectionTitle eyebrow="我们的服务" title="多元化业务服务" subtitle="技术服务与商贸并举，为客户提供软件开发、技术咨询、进出口及产品商贸等综合服务。" />
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+  <!-- 产品矩阵（白底，4 列，整卡可点） -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="text-center">
+      <h2 class="text-3xl font-semibold text-ink-900">让每一项服务都清晰可见</h2>
+      <p class="mt-4 text-ink-500">聚焦软件、技术与运维服务，点击进入了解详情。</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
       {services.map((s) => <ServiceCard {...s} />)}
     </div>
   </section>
 
-  <!-- 关于简介 -->
-  <section class="bg-slate-50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid md:grid-cols-2 gap-12 items-center">
-      <div>
-        <p class="text-brand-600 font-medium mb-2">关于我们</p>
-        <h2 class="text-3xl font-semibold text-ink-900 mb-4">值得信赖的技术伙伴</h2>
-        <p class="text-ink-500 leading-relaxed mb-4">我们是一支专注企业数字化的技术团队，长期服务于各行各业，积累了丰富的项目经验。我们相信技术应当务实，真正解决业务问题。</p>
-        <p class="text-ink-500 leading-relaxed mb-6">从需求梳理到方案落地，我们坚持透明沟通与高质量交付，与客户共同成长。</p>
-        <a href="/about/" class="inline-block px-6 py-3 rounded-xl bg-brand-600 text-white font-medium hover:bg-brand-700 transition-colors">了解更多</a>
+  <!-- 数据区（对齐 fit2cloud「服务超过…」统计区，用真实服务能力表述） -->
+  <section class="bg-brand-50/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="text-center">
+        <h2 class="text-3xl font-semibold text-ink-900">以技术服务，支撑每一家企业</h2>
+        <p class="mt-4 text-ink-500">从软件开发到运维支撑，我们专注把每一项技术能力做扎实。</p>
       </div>
-      <div class="rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 aspect-[4/3] grid place-items-center text-white/90 text-sm">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 mt-12 text-center">
+        {stats.map((s) => (
+          <div>
+            <p class="text-4xl sm:text-5xl font-bold text-brand-600 leading-tight">
+              {s.value}<span class="text-2xl font-semibold ml-1">{s.unit}</span>
+            </p>
+            <p class="mt-3 font-semibold text-ink-900">{s.label}</p>
+            <p class="mt-1 text-sm text-ink-500">{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 服务场景区（对齐 fit2cloud 案例图片墙，用真实服务场景 + 纯图形呈现；导航「案例中心」锚点） -->
+  <section id="cases" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <SectionTitle eyebrow="服务场景" title="这些场景，我们都在行" subtitle="面向中小企业与个人团队，提供务实、可落地的技术支撑。" />
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {scenarios.map((sc) => (
+        <div class="group relative overflow-hidden rounded-2xl border border-slate-100 bg-gradient-to-br from-brand-50 to-white p-7 min-h-[190px] flex flex-col justify-end transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-500/10">
+          <div class="absolute top-6 right-6 w-12 h-12 rounded-xl bg-brand-100/70 text-brand-600 grid place-items-center group-hover:bg-brand-600 group-hover:text-white transition-colors">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={scenarioIcons[sc.icon] ?? scenarioIcons.code} /></svg>
+          </div>
+          <h3 class="text-lg font-semibold text-ink-900">{sc.title}</h3>
+          <p class="mt-2 text-sm text-ink-500">{sc.desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 运维服务（浅蓝底普通区块，融入整体） -->
+  <section class="bg-brand-50/60" id="ops-showcase">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="text-brand-600 font-medium mb-3">{opsService.title}</p>
+          <h2 class="text-3xl sm:text-4xl font-semibold text-ink-900 leading-tight">{opsService.heroTitle}</h2>
+          <p class="mt-5 text-ink-500 leading-relaxed">{opsService.subtitle}</p>
+          <div class="flex flex-wrap gap-2 mt-6">
+            {opsService.highlights.map((h) => (
+              <span class="px-3 py-1 rounded-full bg-white border border-brand-100 text-brand-600 text-xs">{h}</span>
+            ))}
+          </div>
+          <a href="/services/#ops" class="f2c-btn mt-8">
+            查看运维服务详情 <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="f2c-card !rounded-2xl overflow-hidden !bg-[#0b1b33] !border-slate-700">
+          <div class="flex items-center gap-2 px-4 py-3 bg-white/5 border-b border-white/10">
+            <span class="w-3 h-3 rounded-full bg-red-400/80"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+            <span class="ml-2 text-xs text-slate-400 font-mono">ops@yunmax:~</span>
+          </div>
+          <pre class="p-5 text-xs sm:text-sm leading-relaxed font-mono text-slate-300 overflow-x-auto"><code><span class="text-slate-500"># 系统状态</span>
+<span class="text-brand-400">$</span> uptime
+ 23:45:12 up 120 days, 2 users, load average: 0.12, 0.08, 0.01
+
+<span class="text-slate-500"># 磁盘使用</span>
+<span class="text-brand-400">$</span> df -h
+Filesystem  Size  Used  Avail  Use%  Mounted on
+/dev/sda1   200G   85G   115G   42%  /
+/dev/sdb1   500G  120G   380G   24%  /data
+
+<span class="text-slate-500"># 部署应用</span>
+<span class="text-brand-400">$</span> docker-compose up -d
+ <span class="text-emerald-400">✓</span> webapp  started
+ <span class="text-emerald-400">✓</span> nginx   started</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于我们（白底，左文右图） -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="text-brand-600 font-medium mb-3">关于我们</p>
+        <h2 class="text-3xl font-semibold text-ink-900 mb-5">值得信赖的技术伙伴</h2>
+        <p class="text-ink-500 leading-relaxed mb-4">我们是一支专注企业数字化的技术团队，长期服务于各行各业，积累了丰富的项目经验。我们相信技术应当务实，真正解决业务问题。</p>
+        <p class="text-ink-500 leading-relaxed mb-7">从需求梳理到方案落地，我们坚持透明沟通与高质量交付，与客户共同成长。</p>
+        <a href="/about/" class="f2c-btn">了解更多</a>
+      </div>
+      <div class="rounded-[20px] bg-gradient-to-br from-brand-500 to-brand-700 aspect-[4/3] grid place-items-center text-white/90 text-sm">
         公司图片位 · 后期替换
       </div>
     </div>
   </section>
 
-  <!-- 新闻 -->
+  <!-- 新闻（浅底） -->
   {latestNews.length > 0 && (
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-      <SectionTitle eyebrow="新闻动态" title="最新资讯" subtitle="了解我们的最新动态与行业观察。" />
-      <div class="grid md:grid-cols-3 gap-6">
-        {latestNews.map((post) => (
-          <NewsCard
-            title={post.data.title}
-            description={post.data.description}
-            pubDate={post.data.pubDate}
-            category={post.data.category}
-            href={`/news/${post.id}/`}
-          />
-        ))}
-      </div>
-      <div class="text-center mt-10">
-        <a href="/news/" class="px-6 py-3 rounded-xl border border-slate-200 text-ink-700 font-medium hover:border-brand-600 hover:text-brand-600 transition-colors">查看全部新闻</a>
+    <section class="bg-brand-50/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="text-center">
+          <h2 class="text-3xl font-semibold text-ink-900">最新资讯</h2>
+          <p class="mt-4 text-ink-500">了解我们的最新动态与行业观察。</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6 mt-12">
+          {latestNews.map((post) => (
+            <NewsCard
+              title={post.data.title}
+              description={post.data.description}
+              pubDate={post.data.pubDate}
+              category={post.data.category}
+              href={`/news/${post.id}/`}
+            />
+          ))}
+        </div>
+        <div class="text-center mt-10">
+          <a href="/news/" class="f2c-btn-outline">查看全部新闻</a>
+        </div>
       </div>
     </section>
   )}
 
-  <!-- CTA -->
-  <section class="bg-brand-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center text-white">
+  <!-- CTA（渐变蓝） -->
+  <section class="bg-gradient-to-r from-brand-600 to-brand-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center text-white">
       <h2 class="text-3xl font-semibold">有项目需求？聊聊吧</h2>
       <p class="mt-3 text-white/80">告诉我们您的想法，我们会尽快与您联系。</p>
-      <a href="/contact/" class="inline-block mt-8 px-6 py-3 rounded-xl bg-white text-brand-600 font-medium hover:bg-slate-50 transition-colors">立即联系</a>
+      <a href="/contact/" class="f2c-btn-light f2c-btn-lg mt-8">立即联系</a>
     </div>
   </section>
 </BaseLayout>

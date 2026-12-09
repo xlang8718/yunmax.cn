@@ -2,7 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import ServiceCard from '../components/ServiceCard.astro';
-import { services, site } from '../config';
+import { services, site, opsService } from '../config';
+
+const devServices = services.filter((s) => s.anchor === 'dev');
 ---
 
 <BaseLayout title="产品服务" description={`${site.name}提供的产品与服务。`}>
@@ -10,13 +12,112 @@ import { services, site } from '../config';
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
       <p class="text-brand-600 font-medium mb-2">产品服务</p>
       <h1 class="text-4xl font-bold text-ink-900">我们能为您做什么</h1>
-      <p class="mt-4 text-ink-500 max-w-2xl mx-auto">从软件开发、技术咨询到进出口与产品商贸，多元化业务一站式覆盖。</p>
+      <p class="mt-4 text-ink-500 max-w-2xl mx-auto">从软件开发、技术咨询到系统集成与运维支撑，专注企业数字化技术服务。</p>
     </div>
   </section>
 
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-    <div class="grid sm:grid-cols-2 gap-6">
-      {services.map((s) => <ServiceCard {...s} />)}
+  <!-- 技术与开发 -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16" id="dev">
+    <div class="flex items-end justify-between mb-8">
+      <div>
+        <p class="text-brand-600 text-sm font-medium mb-2">技术与开发</p>
+        <h2 class="text-2xl font-semibold text-ink-900">软件与网络技术服务</h2>
+      </div>
+      <span class="hidden sm:block text-sm text-ink-500">{devServices.length} 项服务</span>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {devServices.map((s) => <ServiceCard {...s} />)}
+    </div>
+  </section>
+
+  <!-- 运维技术服务 -->
+  <section class="bg-ink-900 scroll-mt-16" id="ops">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          {opsService.badge && <span class="inline-block px-3 py-1 rounded-full bg-brand-500/15 text-brand-400 border border-brand-500/30 text-xs font-medium mb-5">{opsService.badge}</span>}
+          <p class="text-brand-400 font-medium mb-2">{opsService.title}</p>
+          <h2 class="text-4xl sm:text-5xl font-bold text-white leading-tight">{opsService.heroTitle}</h2>
+          <p class="mt-5 text-slate-300 leading-relaxed">{opsService.subtitle}</p>
+          <div class="flex flex-wrap gap-2 mt-6">
+            {opsService.highlights.map((h) => (
+              <span class="px-3 py-1 rounded-full border border-slate-600 text-slate-300 text-xs">{h}</span>
+            ))}
+          </div>
+          <a href="/contact/" class="f2c-btn mt-8">
+            {opsService.heroCta} <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="rounded-xl overflow-hidden border border-slate-700 bg-[#0b1220] shadow-2xl">
+          <div class="flex items-center gap-2 px-4 py-3 bg-slate-800/80 border-b border-slate-700">
+            <span class="w-3 h-3 rounded-full bg-red-400/80"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+            <span class="ml-2 text-xs text-slate-400 font-mono">ops@yunmax:~</span>
+          </div>
+          <pre class="p-5 text-xs sm:text-sm leading-relaxed font-mono text-slate-300 overflow-x-auto"><code><span class="text-slate-500"># 系统状态</span>
+<span class="text-brand-400">$</span> uptime
+ 23:45:12 up 120 days, 2 users, load average: 0.12, 0.08, 0.01
+
+<span class="text-slate-500"># 磁盘使用</span>
+<span class="text-brand-400">$</span> df -h
+Filesystem  Size  Used  Avail  Use%  Mounted on
+/dev/sda1   200G   85G   115G   42%  /
+/dev/sdb1   500G  120G   380G   24%  /data
+
+<span class="text-slate-500"># 部署应用</span>
+<span class="text-brand-400">$</span> docker-compose up -d
+ <span class="text-emerald-400">✓</span> webapp  started
+ <span class="text-emerald-400">✓</span> nginx   started
+ <span class="text-emerald-400">✓</span> mysql   started</code></pre>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-3 mt-12 pt-8 border-t border-slate-800">
+        {opsService.tags.map((t) => (
+          <span class="px-4 py-2 rounded-lg bg-slate-800/60 border border-slate-700 text-slate-300 text-sm">{t}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 运维详情 -->
+  <section class="bg-white border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {opsService.items.map((item) => (
+          <div class="f2c-card p-5">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-600"></span>
+              <h3 class="font-semibold text-ink-900">{item.t}</h3>
+            </div>
+            <p class="text-sm leading-relaxed text-ink-500">{item.d}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 mt-10">
+        <div class="rounded-2xl bg-brand-50 p-6">
+          <h3 class="font-semibold text-ink-900 mb-2">服务方式</h3>
+          <p class="text-sm leading-relaxed text-ink-500">{opsService.way}</p>
+          <p class="text-sm leading-relaxed text-ink-500 mt-3 pt-3 border-t border-brand-100/60">{opsService.exclude}</p>
+        </div>
+        <div class="rounded-2xl border border-slate-100 p-6">
+          <h3 class="font-semibold text-ink-900 mb-4">合作流程</h3>
+          <ol class="space-y-3">
+            {opsService.process.map((step) => (
+              <li class="flex gap-3 items-start">
+                <span class="text-brand-600 font-semibold text-sm mt-0.5">{step.n}</span>
+                <div>
+                  <p class="font-medium text-ink-900 text-sm">{step.t}</p>
+                  <p class="text-sm text-ink-500">{step.d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+
+      <p class="mt-8 text-sm text-ink-500">{opsService.cta} <a href="/contact/" class="text-brand-600 hover:underline">联系我们 →</a></p>
     </div>
   </section>
 
