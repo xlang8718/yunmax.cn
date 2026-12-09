@@ -11,6 +11,8 @@ interface Props {
 
 const { title, description = site.description } = Astro.props;
 const fullTitle = title ? `${title} - ${site.name}` : `${site.name} - ${site.tagline}`;
+// canonical / og:url 使用配置的站点域名生成绝对地址，避免带 www 与不带 www 被判定为重复页面
+const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
@@ -22,6 +24,22 @@ const fullTitle = title ? `${title} - ${site.name}` : `${site.name} - ${site.tag
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{fullTitle}</title>
+
+    <!-- SEO：规范链接，避免 www / 非 www 重复收录 -->
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph：微信 / 朋友圈 / 钉钉等社交分享卡片 -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:locale" content="zh_CN" />
+
+    <!-- Twitter / X 卡片 -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
   </head>
   <body class="font-sans">
     <Header />

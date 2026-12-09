@@ -261,3 +261,131 @@ body {
 summary::-webkit-details-marker {
   display: none;
 }
+
+/* ===== 新闻正文排版 =====
+   项目未引入 @tailwindcss/typography 插件，这里手工补齐 prose 正文样式，
+   覆盖标题 / 段落 / 列表 / 链接 / 引用 / 代码块 / 表格，保证 Markdown 文章可读。 */
+.prose {
+  color: var(--color-ink-700);
+  font-size: 1rem;
+  line-height: 1.8;
+  word-wrap: break-word;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose > :last-child {
+  margin-bottom: 0;
+}
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  color: var(--color-ink-900);
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 2em;
+  margin-bottom: 0.75em;
+}
+.prose h1 { font-size: 1.875rem; }
+.prose h2 { font-size: 1.5rem; }
+.prose h3 { font-size: 1.25rem; }
+.prose h4 { font-size: 1.125rem; }
+.prose p {
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+}
+.prose a {
+  color: var(--color-brand-600);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose a:hover {
+  color: var(--color-brand-700);
+}
+.prose strong {
+  color: var(--color-ink-900);
+  font-weight: 600;
+}
+.prose ul,
+.prose ol {
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+  padding-left: 1.625em;
+}
+.prose ul { list-style-type: disc; }
+.prose ol { list-style-type: decimal; }
+.prose li {
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+}
+.prose li::marker {
+  color: var(--color-brand-500);
+}
+.prose blockquote {
+  margin-top: 1.5em;
+  margin-bottom: 1.5em;
+  padding: 0.75em 1.25em;
+  border-left: 4px solid var(--color-brand-500);
+  background: var(--color-brand-50);
+  border-radius: 0 8px 8px 0;
+  color: var(--color-ink-500);
+}
+.prose blockquote p {
+  margin: 0;
+}
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  padding: 0.15em 0.4em;
+  border-radius: 5px;
+  background: var(--color-brand-50);
+  color: var(--color-brand-700);
+}
+.prose pre {
+  margin-top: 1.5em;
+  margin-bottom: 1.5em;
+  padding: 1.25em;
+  overflow-x: auto;
+  border-radius: 12px;
+  background: #0b1b33;
+  color: #e2e8f0;
+  line-height: 1.6;
+}
+.prose pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.875em;
+}
+.prose hr {
+  margin-top: 2em;
+  margin-bottom: 2em;
+  border: 0;
+  border-top: 1px solid rgba(0, 94, 235, 0.12);
+}
+.prose table {
+  width: 100%;
+  margin-top: 1.5em;
+  margin-bottom: 1.5em;
+  border-collapse: collapse;
+  font-size: 0.9375em;
+}
+.prose th,
+.prose td {
+  padding: 0.6em 0.9em;
+  border: 1px solid rgba(0, 94, 235, 0.15);
+  text-align: left;
+}
+.prose th {
+  background: var(--color-brand-50);
+  color: var(--color-ink-900);
+  font-weight: 600;
+}
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin-top: 1.5em;
+  margin-bottom: 1.5em;
+}
