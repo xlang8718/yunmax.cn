@@ -94,7 +94,6 @@ export const scenarios = [
 // 运维服务的详细内容（展示在产品服务页）
 export const opsService = {
   title: '运维技术服务',
-  badge: '', // 顶部徽章，留空则不显示（已移除兼职相关表述）
   heroTitle: 'IT运维 · 部署 · 开发',
   subtitle: '多年实战经验，面向小企业与个人团队，把环境搭好、问题排掉，交付一个能跑、有人管的环境。',
   heroCta: '有需求先私信，免费评估方案',
