@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionTitle from '../../components/SectionTitle.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import { services, serviceDetails, site } from '../../config';
+
+// 由 services 生成 4 个静态详情页，slug 与 config 一一对应
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const detail = serviceDetails[service.slug];
+
+// 其它服务，用于页尾交叉推荐
+const otherServices = services.filter((s) => s.slug !== service.slug);
+
+// 图标 path（与 ServiceCard 保持一致）
+const iconPath: Record<string, string> = {
+  code: '<path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5 9-5M3 13l9 5 9-5M3 17l9 5 9-5"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>',
+  shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>',
+  server: '<rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M7 7h.01M7 17h.01"/>',
+};
+---
+
+<BaseLayout title={service.title} description={service.desc}>
+  <!-- 面包屑 -->
+  <div class="bg-brand-50/60 border-b border-brand-100/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <nav class="flex items-center gap-2 text-sm text-ink-500" aria-label="面包屑">
+        <a href="/" class="hover:text-brand-600 transition-colors">首页</a>
+        <span class="text-ink-500/50">/</span>
+        <a href="/services/" class="hover:text-brand-600 transition-colors">产品服务</a>
+        <span class="text-ink-500/50">/</span>
+        <span class="text-ink-900 font-medium">{service.title}</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-brand-50 via-brand-50 to-white">
+    <div class="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-brand-300/20 blur-3xl"></div>
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-500 to-[#333dff] text-white grid place-items-center shadow-lg shadow-brand-500/25">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={iconPath[service.icon] ?? iconPath.code} />
+            </span>
+            <span class="text-brand-600 font-medium">{service.tagline}</span>
+          </div>
+          <h1 class="text-4xl sm:text-5xl font-bold text-ink-900 leading-tight">{detail.heroTitle}</h1>
+          <p class="mt-6 text-lg text-ink-500 leading-relaxed">{detail.subtitle}</p>
+          <div class="flex flex-wrap gap-2 mt-7">
+            {detail.highlights.map((h) => (
+              <span class="px-3 py-1.5 rounded-full bg-white border border-brand-100 text-brand-600 text-xs shadow-sm">{h}</span>
+            ))}
+          </div>
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a href="/contact/" class="f2c-btn f2c-btn-lg">咨询此项服务 <span aria-hidden="true">→</span></a>
+            <a href="/services/" class="f2c-btn-outline">查看全部服务</a>
+          </div>
+        </div>
+        <!-- 右侧指标卡 -->
+        <div class="f2c-card !rounded-2xl p-8 text-center">
+          <p class="text-brand-600 text-sm font-medium mb-3">{service.metricLabel}</p>
+          <p class="text-6xl font-bold text-ink-900 leading-none">{service.metric}</p>
+          <p class="mt-4 text-ink-500">{service.tagline}</p>
+          <div class="mt-6 pt-6 border-t border-slate-100 text-sm text-ink-500">
+            {service.desc}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心能力 -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <SectionTitle eyebrow="核心能力" title="我们提供什么" subtitle="每一项能力都围绕真实业务场景，务实地解决问题。" />
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+      {detail.capabilities.map((cap, i) => (
+        <div class="f2c-card p-6">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-brand-50 text-brand-600 font-semibold text-sm mb-4">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="text-lg font-semibold text-ink-900 mb-2">{cap.t}</h3>
+          <p class="text-sm leading-relaxed text-ink-500">{cap.d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 合作流程 -->
+  <section class="bg-brand-50/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <SectionTitle eyebrow="合作流程" title="清晰的协作方式" subtitle="步骤透明，过程同步，让每一阶段都可控。" />
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+        {detail.process.map((step) => (
+          <div class="relative">
+            <p class="text-brand-600 text-3xl font-bold mb-3">{step.n}</p>
+            <h3 class="text-lg font-semibold text-ink-900 mb-2">{step.t}</h3>
+            <p class="text-sm leading-relaxed text-ink-500">{step.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 适用对象 + 服务方式 -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="rounded-2xl border border-slate-100 bg-white p-8">
+        <h3 class="text-xl font-semibold text-ink-900 mb-5">适用场景</h3>
+        <ul class="space-y-3">
+          {detail.suitedFor.map((s) => (
+            <li class="flex items-start gap-3 text-ink-500">
+              <svg class="w-5 h-5 text-brand-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>{s}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="rounded-2xl bg-brand-50 p-8">
+        <h3 class="text-xl font-semibold text-ink-900 mb-5">服务方式</h3>
+        <p class="text-sm leading-relaxed text-ink-500">{detail.way}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-gradient-to-r from-brand-600 to-brand-500">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 text-center text-white">
+      <h2 class="text-3xl font-semibold">有相关需求？聊聊吧</h2>
+      <p class="mt-3 text-white/80 max-w-2xl mx-auto">{detail.cta}</p>
+      <a href="/contact/" class="f2c-btn-light f2c-btn-lg mt-8">立即联系 <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- 其它服务 -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <SectionTitle eyebrow="更多服务" title="其它技术服务" />
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+      {otherServices.map((s) => <ServiceCard {...s} />)}
+    </div>
+  </section>
+</BaseLayout>
