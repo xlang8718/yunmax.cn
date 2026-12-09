@@ -2,14 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionTitle from '../components/SectionTitle.astro';
 import ServiceCard from '../components/ServiceCard.astro';
-import NewsCard from '../components/NewsCard.astro';
 import HeroSection from '../components/HeroSection.astro';
-import { site, services, opsService, newsBanner, stats, scenarios } from '../config';
-import { getCollection } from 'astro:content';
-
-const latestNews = (await getCollection('news'))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 3);
+import { site, services, opsService, stats, scenarios } from '../config';
 
 const values = [
   { icon: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20', title: '务实落地', desc: '技术以解决业务问题为先，不做花架子。' },
@@ -30,33 +24,6 @@ const scenarioIcons: Record<string, string> = {
 <BaseLayout>
   <!-- 首屏 Hero（fit2cloud 风格：左大标题+右3D立方体，无轮播） -->
   <HeroSection />
-
-  <!-- 资讯横幅（对齐 fit2cloud 首屏下方蓝色横幅） -->
-  <!-- 资讯横幅：对齐 fit2cloud 悬浮胶囊（白卡 + 公告图标 + 标签 + 标题 + 高亮副文案 + 按钮） -->
-  <div class="relative z-10 pb-16 px-3 sm:px-6">
-    <div class="max-w-7xl mx-auto">
-      <a href={newsBanner.link} class="news-bar group">
-        <!-- 左侧公告图标 -->
-        <span class="news-bar__icon">
-          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
-        </span>
-        <!-- 文案区 -->
-        <span class="news-bar__body min-w-0 flex-1 flex flex-col gap-2">
-          <span class="flex flex-wrap items-center gap-2.5 min-w-0">
-            <span class="inline-flex items-center h-6 px-2.5 rounded-full bg-gradient-to-r from-[#f5503f] to-[#ff7a45] text-white text-xs font-semibold tracking-wide shrink-0 shadow-[0_3px_10px_-2px_rgba(245,80,63,0.5)]">{newsBanner.label}</span>
-            <span class="text-base sm:text-lg font-semibold text-[#0b1b33] truncate">{newsBanner.title}</span>
-          </span>
-          <span class="text-xs sm:text-sm text-[#5b6b85] leading-relaxed truncate">
-            {newsBanner.descPrefix}<span class="text-brand-600 font-bold">{newsBanner.descHighlight}</span>{newsBanner.descSuffix}
-          </span>
-        </span>
-        <!-- 右侧按钮（hover 变深 + 箭头右移） -->
-        <span class="news-bar__cta ml-auto">
-          {newsBanner.linkText} <span class="news-bar__cta-arrow" aria-hidden="true">→</span>
-        </span>
-      </a>
-    </div>
-  </div>
 
   <!-- 核心优势三栏（浅底） -->
   <section class="bg-brand-50/60">
@@ -187,32 +154,6 @@ Filesystem  Size  Used  Avail  Use%  Mounted on
       </div>
     </div>
   </section>
-
-  <!-- 新闻（浅底） -->
-  {latestNews.length > 0 && (
-    <section class="bg-brand-50/60">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div class="text-center">
-          <h2 class="text-3xl font-semibold text-ink-900">最新资讯</h2>
-          <p class="mt-4 text-ink-500">了解我们的最新动态与行业观察。</p>
-        </div>
-        <div class="grid md:grid-cols-3 gap-6 mt-12">
-          {latestNews.map((post) => (
-            <NewsCard
-              title={post.data.title}
-              description={post.data.description}
-              pubDate={post.data.pubDate}
-              category={post.data.category}
-              href={`/news/${post.id}/`}
-            />
-          ))}
-        </div>
-        <div class="text-center mt-10">
-          <a href="/news/" class="f2c-btn-outline">查看全部新闻</a>
-        </div>
-      </div>
-    </section>
-  )}
 
   <!-- CTA（渐变蓝） -->
   <section class="bg-gradient-to-r from-brand-600 to-brand-500">

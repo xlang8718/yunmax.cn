@@ -73,17 +73,6 @@ export const services = [
   },
 ];
 
-// 首页 Hero 下方的资讯横幅（对齐 fit2cloud 悬浮胶囊：标签 + 标题 + 高亮副文案 + 按钮）
-export const newsBanner = {
-  label: '最新消息',
-  title: '企业数字化技术服务全新升级，一站式覆盖',
-  descPrefix: '软件开发、技术咨询、系统集成与运维支撑 · ',
-  descHighlight: '4 大核心服务',
-  descSuffix: ' · 远程交付，7×24 响应支持',
-  link: '/news/',
-  linkText: '查看详情',
-};
-
 // 首页数据区（对齐 fit2cloud「服务超过…用户」统计区，用真实服务能力表述，不编造客户数字）
 export const stats = [
   { value: '多年', unit: '', label: '技术深耕', desc: '专注企业数字化技术服务' },

@@ -10,7 +10,7 @@
 |---|---|
 | 静态站点生成 | Astro 5（`output: static`） |
 | 样式 | Tailwind CSS v4（CSS-first，通过 `@tailwindcss/vite` 插件） |
-| 内容 | Markdown + Astro Content Collections |
+| SEO | `@astrojs/sitemap` 自动生成站点地图 |
 | 托管 | GitHub Pages |
 | 自动构建 | GitHub Actions |
 
@@ -31,13 +31,12 @@ Node.js 版本要求：22（见 `.github/workflows/deploy.yml`）。
 
 ```
 .
-├── public/                  # 静态资源：favicon、图片等
+├── public/                  # 静态资源：favicon、robots.txt 等
 ├── src/
-│   ├── config.ts            # 站点全局配置（公司名/联系方式/导航/服务项）
-│   ├── content/news/        # 新闻文章（Markdown）
+│   ├── config.ts            # 站点全局配置（公司名/联系方式/导航/服务项与详情）
 │   ├── components/          # 复用组件：Header/Footer/卡片等
 │   ├── layouts/             # 页面布局
-│   ├── pages/               # 页面：首页/关于/服务/联系/新闻
+│   ├── pages/               # 页面：首页/关于/服务（含 4 个详情页）/联系/404
 │   └── styles/global.css    # 全局样式与主题
 ├── .github/workflows/deploy.yml  # 自动构建与发布
 ├── astro.config.mjs         # Astro 配置
@@ -47,7 +46,7 @@ Node.js 版本要求：22（见 `.github/workflows/deploy.yml`）。
 ## 内容维护
 
 - **改公司信息 / 联系方式**：编辑 `src/config.ts`，全站自动同步。
-- **加新闻**：在 `src/content/news/` 新建 Markdown 文件，参照现有文章的头部格式。
+- **改服务内容**：编辑 `src/config.ts` 中的 `services` 与 `serviceDetails`，列表页与 4 个详情页同步更新。
 - **改页面文案**：编辑 `src/pages/` 下对应页面。
 
 ## 部署
